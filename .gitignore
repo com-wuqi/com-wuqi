@@ -1,1 +1,13 @@
-Nothing needs to be added to the .gitignore file based on the provided file changes. The only modified file is `.github/workflows/grs.yml`, which is a GitHub Actions workflow configuration file that should not be ignored.
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local credentials (public keys remain tracked)
+.env
+.env.*
+!.env.example
+
+# Generated snake output; published separately to the output branch
+dist/

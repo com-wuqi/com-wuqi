@@ -1,62 +1,77 @@
-### Hi there 👋, I'm com-wuqi
+<div align="center">
 
-<!-- 动态打字效果 -->
-[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=54A6FF&width=435&lines=Open+source+enthusiast;Love+building+cool+things)](https://git.io/typing-svg)
+# 你好，我是 qi wu 👋
 
----
+**把好奇心写成代码，把想法做成工具。**
 
-### 🧑‍💻 About Me
-- 🔭 I’m currently working on ** ... **
-- 🌱 I’m currently learning **新技术**
-- 👯 I’m looking to collaborate on **开源项目**
-- 💬 Ask me about **技术/兴趣**
-- 📫 How to reach me: [Email](mailto:2025214516@ecut.edu.cn) 
-- ⚡ Fun fact: **这个家伙代码水平不高**
+Go · Python · TypeScript<br />
+输入控制 / 机器人 / Web 小工具
+
+[探索项目](https://github.com/com-wuqi?tab=repositories) · [邮件联系](mailto:2025214516@ecut.edu.cn) · [OpenPGP 公钥](./publickey.asc)
+
+</div>
 
 ---
 
-### 🛠️ Languages and Tools
-![Python](https://img.shields.io/badge/-Python-3776AB?style=flat&logo=python&logoColor=white)
-![Go](https://img.shields.io/badge/-Go-00ADD8?style=flat&logo=go&logoColor=white)
-![Git](https://img.shields.io/badge/-Git-F05032?style=flat&logo=git&logoColor=white)
-![VS Code](https://img.shields.io/badge/-VS%20Code-007ACC?style=flat&logo=visual-studio-code&logoColor=white)
+## 关于我
 
+我是 **com-wuqi**，喜欢开源，也喜欢动手解决具体问题。
 
----
-### 📊 GitHub Stats
-<!-- 统计卡片 - 支持深色/浅色自动切换 -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" 
-            srcset="./profile/stats-dark.svg" />
-    <source media="(prefers-color-scheme: light)" 
-            srcset="./profile/stats-light.svg" />
-    <img alt="GitHub Stats" src="./profile/stats-light.svg" />
-  </picture>
-</p>
+- **做工具**：尝试用 Go 封装键鼠输入控制，用 Python 构建机器人与 Web 服务。
+- **做实验**：探索 Cloudflare Workers，把下载代理等小想法放到边缘运行。
+- **打基础**：持续整理 Go、PostgreSQL 和日常开发中的学习记录。
 
-<!-- 语言分布卡片 -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" 
-            srcset="./profile/top-langs-dark.svg" />
-    <source media="(prefers-color-scheme: light)" 
-            srcset="./profile/top-langs-light.svg" />
-    <img alt="Top Languages" src="./profile/top-langs-light.svg" />
-  </picture>
-</p>
+欢迎围绕项目提 issue、交流实现思路，或一起把一个小工具打磨得更好。
 
+## 项目一览
 
----
+| 项目 | 在做什么 | 技术 |
+| :--- | :--- | :--- |
+| [**gRPCKeyMux**](https://github.com/com-wuqi/gRPCKeyMux) | 本地键鼠输入服务，通过 gRPC 统一多种输入后端。 | Go · gRPC |
+| [**Rosmontis.io**](https://github.com/com-wuqi/Rosmontis.io) | 基于 NoneBot2 / OneBot v11 的机器人，集成 AI 对话与 MCP 工具调用。 | Python · NoneBot2 |
+| [**cloudflare_ghrelease_wroker**](https://github.com/com-wuqi/cloudflare_ghrelease_wroker) | GitHub 最新 Release 下载代理，带 Turnstile 验证与仓库白名单。 | TypeScript · Workers |
+| [**FastAuthService**](https://github.com/com-wuqi/FastAuthService) | 用户、资源与 Token 管理练手模板，目前暂停更新。 | Python · FastAPI |
 
-### A snake here
+### 学习与积累
+
+[**learn_go**](https://github.com/com-wuqi/learn_go) — Go 学习记录<br />
+[**learn-PostgreSQL**](https://github.com/com-wuqi/learn-PostgreSQL) — PostgreSQL 学习仓库<br />
+[**cheat-sheet**](https://github.com/com-wuqi/cheat-sheet) — 开发速查资料
+
+## GitHub 足迹
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg" />
+  <img src="./profile/stats-light.svg" alt="qi wu 的 GitHub 活动统计" width="467" />
+</picture>
+
+<details>
+<summary>展开查看语言分布与贡献动画</summary>
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/top-langs-light.svg" />
+  <img src="./profile/top-langs-light.svg" alt="公开仓库的语言分布" width="350" />
+</picture>
+
+> 语言分布反映仓库中的代码构成，不代表熟练程度。
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/com-wuqi/com-wuqi/output/github-snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/com-wuqi/com-wuqi/output/github-snake.svg" />
-  <img alt="github snake animation" src="https://raw.githubusercontent.com/com-wuqi/com-wuqi/output/github-snake.svg" />
+  <img src="https://raw.githubusercontent.com/com-wuqi/com-wuqi/output/github-snake.svg" alt="由 GitHub 贡献记录生成的贪吃蛇动画" width="100%" />
 </picture>
+
+</details>
 
 ---
 
-### 📈 Visitor Count
-![Visitor Count](https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fcom-wuqi&label=Visitors&countColor=%23263759)
+<div align="center">
+
+**保持好奇，持续构建。**<br />
+感谢来访，也欢迎看看我的 [repositories](https://github.com/com-wuqi?tab=repositories)。
+
+</div>

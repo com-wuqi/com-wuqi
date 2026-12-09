@@ -2,79 +2,73 @@ name: Update README cards
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "17 0 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/grs.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: readme-cards-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 15
     permissions:
       contents: write
-      pull-requests: read
-      issues: read
-      actions: read
-      checks: read
-      repository-projects: read
 
     steps:
       - uses: actions/checkout@v6
 
-      # ========== 浅色主题卡片 ==========
+      # A PAT is optional. Without one, cards use public data via GITHUB_TOKEN.
       - name: Generate stats card (light)
         uses: readme-tools/github-readme-stats-action@v1
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&theme=default
+          options: username=${{ github.repository_owner }}&show_icons=true&theme=default&hide_border=true
           path: profile/stats-light.svg
-          token: ${{ secrets.PAT_TOKEN }}
+          token: ${{ secrets.PAT_TOKEN || github.token }}
 
       - name: Generate top languages card (light)
         uses: readme-tools/github-readme-stats-action@v1
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&theme=default
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&theme=default&hide_border=true
           path: profile/top-langs-light.svg
-          token: ${{ secrets.PAT_TOKEN }}
+          token: ${{ secrets.PAT_TOKEN || github.token }}
 
-      - name: Generate pin card (light)
-        uses: readme-tools/github-readme-stats-action@v1
-        with:
-          card: pin
-          options: username=readme-tools&repo=github-readme-stats&theme=default
-          path: profile/pin-readme-tools-github-readme-stats-light.svg
-          token: ${{ secrets.PAT_TOKEN }}
-
-      # ========== 深色主题卡片 ==========
       - name: Generate stats card (dark)
         uses: readme-tools/github-readme-stats-action@v1
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&theme=dark
+          options: username=${{ github.repository_owner }}&show_icons=true&theme=github_dark&hide_border=true
           path: profile/stats-dark.svg
-          token: ${{ secrets.PAT_TOKEN }}
+          token: ${{ secrets.PAT_TOKEN || github.token }}
 
       - name: Generate top languages card (dark)
         uses: readme-tools/github-readme-stats-action@v1
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&theme=dark
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&theme=github_dark&hide_border=true
           path: profile/top-langs-dark.svg
-          token: ${{ secrets.PAT_TOKEN }}
+          token: ${{ secrets.PAT_TOKEN || github.token }}
 
-      - name: Generate pin card (dark)
-        uses: readme-tools/github-readme-stats-action@v1
-        with:
-          card: pin
-          options: username=readme-tools&repo=github-readme-stats&theme=dark
-          path: profile/pin-readme-tools-github-readme-stats-dark.svg
-          token: ${{ secrets.PAT_TOKEN }}
-
-      # ========== 提交所有卡片 ==========
-      - name: Commit cards
+      - name: Commit changed cards
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
-          git commit -m "Update README cards (light & dark)" || exit 0
-          git push
+          git add profile/stats-light.svg profile/stats-dark.svg profile/top-langs-light.svg profile/top-langs-dark.svg
+          if git diff --cached --quiet; then
+            echo "Cards are unchanged."
+            exit 0
+          fi
+          git commit -m "chore: update profile cards"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
